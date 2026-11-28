@@ -1,0 +1,215 @@
+# HA 2026.10 配置包；复制到 /config/packages/pixeldesk.yaml。
+# URLs / password 在 /config/secrets.yaml 配置；无需重新烧录灯板。
+sensor:
+  - platform: rest
+    name: PixelDesk Status
+    unique_id: pixeldesk_http_status
+    resource: !secret pixeldesk_status_url
+    authentication: basic
+    username: admin
+    password: !secret pixeldesk_password
+    scan_interval: 5
+    timeout: 5
+    value_template: "{{ 'online' if value_json.on is defined and value_json.requestedBrightness is defined else 'invalid' }}"
+    json_attributes:
+      - "on"
+      - requestedBrightness
+      - effectiveBrightness
+      - brightnessSource
+      - manualPower
+      - panelOK
+      - weather
+      - airQuality
+
+rest_command:
+  pixeldesk_power:
+    url: !secret pixeldesk_power_url
+    method: POST
+    authentication: basic
+    username: admin
+    password: !secret pixeldesk_password
+    headers:
+      X-PixelDesk: "1"
+    content_type: application/json
+    payload: '{{ {"state": power_state} | to_json }}'
+    timeout: 5
+
+  pixeldesk_config:
+    url: !secret pixeldesk_config_url
+    method: POST
+    authentication: basic
+    username: admin
+    password: !secret pixeldesk_password
+    headers:
+      X-PixelDesk: "1"
+    content_type: application/json
+    payload: "{{ config | to_json }}"
+    timeout: 5
+
+# 串行处理写请求，避免调亮度与开关交错。非 200 时停止后续动作。
+script:
+  pixeldesk_control:
+    alias: PixelDesk 控制
+    mode: queued
+    max: 5
+    sequence:
+      - if: "{{ config is defined }}"
+        then:
+          - action: rest_command.pixeldesk_config
+            data:
+              config: "{{ config }}"
+            response_variable: config_result
+          - if: "{{ config_result.status != 200 }}"
+            then:
+              - stop: "PixelDesk 保存配置失败，请检查 HA 日志、登录密码和设备地址"
+                error: true
+      - action: rest_command.pixeldesk_power
+        data:
+          power_state: "{{ power_state }}"
+        response_variable: power_result
+      - if: "{{ power_result.status != 200 }}"
+        then:
+          - stop: "PixelDesk 开关请求失败，请检查 HA 日志"
+            error: true
+      - delay:
+          milliseconds: 300
+      - action: homeassistant.update_entity
+        target:
+          entity_id: sensor.pixeldesk_status
+
+template:
+  - light:
+      - name: PixelDesk 灯板
+        default_entity_id: light.pixeldesk
+        unique_id: pixeldesk_light
+        availability: "{{ is_state('sensor.pixeldesk_status', 'online') }}"
+        state: >-
+          {{ state_attr('sensor.pixeldesk_status', 'on') == true
+             and state_attr('sensor.pixeldesk_status', 'requestedBrightness') | int(0) > 0 }}
+        level: >-
+          {% set n = state_attr('sensor.pixeldesk_status', 'requestedBrightness') | int(0) %}
+          {{ (([0, ([128, n] | min)] | max) * 255 / 128) | round(0) | int }}
+        turn_on:
+          - action: script.pixeldesk_control
+            data:
+              power_state: "on"
+        turn_off:
+          - action: script.pixeldesk_control
+            data:
+              power_state: "off"
+        set_level:
+          - if: "{{ brightness | int(0) <= 0 }}"
+            then:
+              - action: script.pixeldesk_control
+                data:
+                  power_state: "off"
+            else:
+              - action: script.pixeldesk_control
+                data:
+                  # HA 0–255 映射为固件 1–128；不突破现有亮度上限。
+                  config: >-
+                    {% set raw = (brightness | int(0)) * 128 / 255 %}
+                    {{ {"brightness": [1, ([128, raw | round(0) | int] | min)] | max,
+                        "knobEnabled": false} }}
+                  power_state: "on"
+
+    button:
+      - name: PixelDesk 恢复定时
+        default_entity_id: button.pixeldesk_restore_schedule
+        unique_id: pixeldesk_restore_schedule
+        icon: mdi:clock-outline
+        availability: "{{ is_state('sensor.pixeldesk_status', 'online') }}"
+        press:
+          - action: script.pixeldesk_control
+            data:
+              power_state: auto
+
+    sensor:
+      - name: "PixelDesk 室外温度"
+        default_entity_id: sensor.pixeldesk_temperature
+        unique_id: pixeldesk_temperature
+        device_class: temperature
+        unit_of_measurement: "°C"
+        state_class: measurement
+        availability: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'weather') or {} %}
+          {{ is_state('sensor.pixeldesk_status', 'online')
+             and d.get('valid', false)
+             and d.get('valid', false) and not d.get('stale', true)
+             and d.get('temp') is number }}
+        state: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'weather') or {} %}
+          {{ d.get('temp') }}
+      - name: "PixelDesk 室外湿度"
+        default_entity_id: sensor.pixeldesk_humidity
+        unique_id: pixeldesk_humidity
+        device_class: humidity
+        unit_of_measurement: "%"
+        state_class: measurement
+        availability: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'weather') or {} %}
+          {{ is_state('sensor.pixeldesk_status', 'online')
+             and d.get('valid', false)
+             and d.get('humidityValid', false) and not d.get('stale', true)
+             and d.get('humidity') is number }}
+        state: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'weather') or {} %}
+          {{ d.get('humidity') }}
+      - name: "PixelDesk 中国 AQI"
+        default_entity_id: sensor.pixeldesk_china_aqi
+        unique_id: pixeldesk_china_aqi
+        device_class: aqi
+        state_class: measurement
+        availability: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'airQuality') or {} %}
+          {{ is_state('sensor.pixeldesk_status', 'online')
+             and d.get('enabled', false) and d.get('configured', false) and d.get('valid', false)
+             and d.get('aqiValid', false) and not d.get('stale', true)
+             and d.get('aqi') is number }}
+        state: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'airQuality') or {} %}
+          {{ d.get('aqi') }}
+      - name: "PixelDesk 室外 PM2.5"
+        default_entity_id: sensor.pixeldesk_pm25
+        unique_id: pixeldesk_pm25
+        device_class: pm25
+        unit_of_measurement: "µg/m³"
+        state_class: measurement
+        availability: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'airQuality') or {} %}
+          {{ is_state('sensor.pixeldesk_status', 'online')
+             and d.get('enabled', false) and d.get('configured', false) and d.get('valid', false)
+             and d.get('pm25Valid', false) and not d.get('stale', true)
+             and d.get('pm25') is number }}
+        state: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'airQuality') or {} %}
+          {{ d.get('pm25') }}
+      - name: "PixelDesk 室外 PM10"
+        default_entity_id: sensor.pixeldesk_pm10
+        unique_id: pixeldesk_pm10
+        device_class: pm10
+        unit_of_measurement: "µg/m³"
+        state_class: measurement
+        availability: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'airQuality') or {} %}
+          {{ is_state('sensor.pixeldesk_status', 'online')
+             and d.get('enabled', false) and d.get('configured', false) and d.get('valid', false)
+             and d.get('pm10Valid', false) and not d.get('stale', true)
+             and d.get('pm10') is number }}
+        state: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'airQuality') or {} %}
+          {{ d.get('pm10') }}
+      - name: PixelDesk 空气质量等级
+        default_entity_id: sensor.pixeldesk_air_quality_level
+        unique_id: pixeldesk_air_quality_level
+        icon: mdi:air-filter
+        availability: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'airQuality') or {} %}
+          {{ is_state('sensor.pixeldesk_status', 'online')
+             and d.get('enabled', false) and d.get('configured', false)
+             and d.get('valid', false) and d.get('aqiValid', false)
+             and not d.get('stale', true) and d.get('label') is string
+             and d.get('label') | length > 0 }}
+        state: >-
+          {% set d = state_attr('sensor.pixeldesk_status', 'airQuality') or {} %}
+          {{ d.get('label') }}

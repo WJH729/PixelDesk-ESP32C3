@@ -1,0 +1,88 @@
+[  7492][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x20000844
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x1010
+load:0x403cbf10,len:0x9f4
+load:0x403ce710,len:0x2ea4
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xd (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40047dd8
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x1010
+load:0x403cbf10,len:0x9f4
+load:0x403ce710,len:0x2ea4
+entry 0x403cbf10
+PHY_PROBE_START
+[   311][E][STA.cpp:540] disconnect(): STA disconnect failed! 0x3001: ESP_ERR_WIFI_NOT_INIT
+PHY_PROBE try 11B setproto=0
+[  3367][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[  4393][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[  5417][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[  6441][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[  7465][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[  8489][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[  9513][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 10537][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 11561][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 12585][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 13609][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 14633][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+PHY_PROBE result 11B = FAIL ip=0.0.0.0
+[ 15062][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 3 - AUTH_LEAVE
+PHY_PROBE try 11G setproto=258
+E (15968) wifi:sta is connecting, cannot set config
+[ 15765][E][STA.cpp:417] connect(): STA clear config failed! 0x3006: ESP_ERR_WIFI_STATE
+[ 16114][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 17138][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 18162][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 19187][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 20212][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 21236][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 22258][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 23285][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 24306][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 25333][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 26355][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 27380][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 28404][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 29428][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+PHY_PROBE result 11G = FAIL ip=0.0.0.0
+[ 30270][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 3 - AUTH_LEAVE
+[ 30978][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 3 - AUTH_LEAVE
+PHY_PROBE try 11BG setproto=0
+E (31185) wifi:sta is connecting, cannot set config
+[ 30983][E][STA.cpp:417] connect(): STA clear config failed! 0x3006: ESP_ERR_WIFI_STATE
+[ 32042][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 33067][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 34090][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 35114][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 36138][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 37162][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 38186][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 39212][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 40234][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 41258][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 42282][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 43306][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 44330][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 45354][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+PHY_PROBE result 11BG = FAIL ip=0.0.0.0
+PHY_PROBE done
+[ 46378][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 47404][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 48426][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 49451][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 50475][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 51500][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 52523][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 53547][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 54571][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 55595][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 56619][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
+[ 57643][W][STA.cpp:145] _onStaArduinoEvent(): Reason: 2 - AUTH_EXPIRE
