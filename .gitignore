@@ -1,4 +1,4 @@
-# --- project-local environment / build artefacts (never commit) ---
+﻿# --- project-local environment / build artefacts (never commit) ---
 .platformio/
 .venv/
 .pip-cache/
@@ -18,7 +18,7 @@ __pycache__/
 /PixelDesk/
 /*-preview.png
 /*-preview.gif
-/缃戦〉棰勮.png
+/缂冩垿銆夋０鍕潔.png
 /design/miku-theme-v1/
 /design/miku-theme-v2/
 /design/miku-theme-v3/
@@ -30,5 +30,4 @@ __pycache__/
 !/diagnostics/c3-boot-log.txt
 !/diagnostics/serial_capture.py
 
-/tools/.tools/
 /.tools/
